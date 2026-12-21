@@ -177,7 +177,7 @@ class CZip f => CRepeat f where
 
 newtype CZippy f a = CZippy { runCZippy :: f a }
   deriving (Show, Read)
-  deriving newtype (Functor, Zip, Semialign, Eq, Ord)
+  deriving newtype (Functor, Zip, Unzip, Semialign, Eq, Ord)
   deriving newtype (Constrained)
 #if MIN_VERSION_semialign(1,1,0)
   deriving newtype (Repeat)
@@ -285,7 +285,9 @@ cunzipDefault
 {-# INLINE cunzipDefault #-}
 cunzipDefault = cmap fst &&& cmap snd
 
-#if MIN_VERSION_semialign(1,1,0)
+#if MIN_VERSION_semialign(1,4,0)
+instance Zip f => CUnzip (WrapFunctor f) where
+#elif MIN_VERSION_semialign(1,1,0)
 instance Unzip f => CUnzip (WrapFunctor f) where
 #else
 instance (Zip f, Unzip f) => CUnzip (WrapFunctor f) where

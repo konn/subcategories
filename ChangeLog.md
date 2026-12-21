@@ -1,5 +1,15 @@
 # Changelog for subcategories
 
+## 0.2.2.0
+
+* Supports `semialign >= 1.4` and GHC 9.14.
+* Adds `Unzip` instance for `CZippy`.
+* Drops support for GHC 9.6.
+
+## 0.2.1.2
+
+* Supports GHC 9.12
+
 ## 0.2.1.1
 
 * Supports GHC 9.10
