@@ -4,6 +4,7 @@
 
 * Supports `semialign >= 1.4` and GHC 9.14.
 * Adds `Unzip` instance for `CZippy`.
+* Drops support for GHC 9.6.
 
 ## 0.2.1.2
 
