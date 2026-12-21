@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_GHC -dsuppress-idinfo -dsuppress-coercions
       -dsuppress-type-applications
@@ -226,7 +227,11 @@ test_cmap =
         ]
     , testGroup
         "HashSet"
-        [ $( inspecting "has the same representation as HS.map, if the first argument is concrete" $
+        [
+#if MIN_VERSION_unordered_containers(0,2,21)
+          expectFailBecause "unordered-containers >= 0.2.21 changes HS.map inlining" $
+#endif
+          $( inspecting "has the same representation as HS.map, if the first argument is concrete" $
                'cmap_HashSet ==- 'map_HashSet
            )
         , $( inspecting "has no instance dictionary except EQ and Hashable" $
